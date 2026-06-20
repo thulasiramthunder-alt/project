@@ -1,0 +1,105 @@
+/* Core Styling Rules & Creative Font Assignments */
+.font-horror {
+    font-family: 'Creepster', cursive;
+}
+
+.font-cyber {
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 0.12em;
+}
+
+body {
+    font-family: 'Rajdhani', sans-serif;
+}
+
+/* Glassmorphism System Framework UI Panels */
+.glass-card {
+    background: rgba(8, 3, 15, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(239, 68, 68, 0.1);
+}
+
+/* Lightning Generator Animation Layer */
+@keyframes lightningFlashLoop {
+    0%, 94%, 96%, 100% { opacity: 0; }
+    95%, 97% { opacity: 0.25; background: #fff; }
+}
+.lightning-flash {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 45;
+    animation: lightningFlashLoop 7s linear infinite;
+}
+
+/* Horror Ambient Light Modulations */
+.vignette-shadow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+    background: radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.95) 100%);
+}
+
+/* Real Moving Horror Background Scaling */
+@keyframes bgHorrorScale {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+.scaling-horror-bg {
+    animation: bgHorrorScale 24s ease-in-out infinite;
+}
+
+/* Mist Simulation Processing Layers */
+.mist-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.15;
+    background: url('https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80');
+    background-size: cover;
+    filter: blur(4px);
+}
+
+/* Bat Swarm Translation Engines */
+#bat-swarm-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 99;
+    overflow: hidden;
+}
+
+.swarm-bat {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background: currentColor;
+    color: #1a0202;
+    clip-path: path("M16,10 C14,3 11,0 8,2 C4,4 1,0 0,3 C1,6 3,8 7,7 C5,10 9,12 12,11 C13,13 14,14 16,14 C18,14 19,13 20,11 C23,12 27,10 25,7 C29,8 31,6 32,3 C31,0 28,4 24,2 C21,0 18,3 16,10 Z");
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Sonic Frequency Deck Visualizer Engine */
+@keyframes audioBarBounce {
+    0%, 100% { height: 4px; }
+    50% { height: 24px; }
+}
+.v-bar {
+    animation: audioBarBounce 1s linear infinite;
+    animation-play-state: paused;
+}
+.visualizer-active .v-bar {
+    animation-play-state: running;
+}
+.v-bar:nth-child(2) { animation-delay: 0.15s; }
+.v-bar:nth-child(3) { animation-delay: 0.3s; }
+.v-bar:nth-child(4) { animation-delay: 0.45s; }
+
+/* Memory Performance Optimization Overrides */
+.memory-optimized * {
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+}

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saranathan Cyber-Horror Chronicles</title>
+    
+    <!-- Core Tailwind Framework CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <!-- Cinematic Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Orbitron:wght@500;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#020105] text-gray-200 antialiased overflow-x-hidden memory-optimized">
+
+    <!-- HORROR AMBIENT FX LAYER -->
+    <div class="lightning-flash"></div>
+    <div class="vignette-shadow"></div>
+    <div class="mist-container" id="mist"></div>
+    <div id="bat-swarm-container"></div>
+
+    <!-- ========================================== -->
+    <!-- SCREEN 1: SPLASH LANDING (HORROR OVERRIDE) -->
+    <!-- ========================================== -->
+    <section id="landing-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black transition-all duration-1000 px-4">
+        <!-- Interactive Parallax Haunted Tower Backdrop -->
+        <div class="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-color-dodge scaling-horror-bg" style="background-image: url('https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=1920&q=80');"></div>
+        
+        <div class="relative z-10 text-center max-w-2xl space-y-8">
+            <div class="space-y-2">
+                <span class="text-red-500 font-mono tracking-[0.3em] text-xs uppercase animate-pulse">SYSTEM WARNING: TRICHY INDUSTRIAL ZONE</span>
+                <h1 class="font-horror text-6xl md:text-8xl text-transparent bg-clip-text bg-gradient-to-b from-red-600 via-purple-700 to-black drop-shadow-[0_0_20px_rgba(239,68,68,0.7)] leading-none">
+                    SARANATHAN
+                </h1>
+                <p class="font-cyber text-cyan-400 tracking-widest text-sm uppercase">Cybernetic Horror Chronicles</p>
+            </div>
+
+            <!-- BAT-SHAPED ENTER BUTTON -->
+            <div class="flex justify-center pt-8 relative group">
+                <div class="absolute -inset-4 bg-gradient-to-r from-red-600 to-purple-600 rounded-full blur-xl opacity-30 group-hover:opacity-100 transition duration-500"></div>
+                <button id="gatekeeper-btn" class="bat-button-wrapper relative flex items-center justify-center cursor-pointer transform active:scale-90 transition-transform" aria-label="Enter Main Terminal">
+                    <!-- SVG Morphing Bat Structure -->
+                    <svg class="w-64 h-32 text-red-700 drop-shadow-[0_0_15px_rgba(239,68,68,0.8)] fill-current transition-all duration-300 hover:text-red-600" viewBox="0 0 100 50">
+                        <path d="M50,15 C45,5 35,0 25,5 C15,8 5,0 0,10 C5,20 12,25 22,23 C18,32 28,40 38,35 C42,42 46,45 50,45 C54,45 58,42 62,35 C72,40 82,32 78,23 C88,25 95,20 100,10 C95,0 85,8 75,5 C65,0 55,5 50,15 Z"/>
+                    </svg>
+                    <!-- Inner Core Trigger Text -->
+                    <span class="absolute font-cyber font-black tracking-widest text-xs text-white uppercase group-hover:text-cyan-300 transition-colors drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">
+                        INITIALIZE OVERRIDE
+                    </span>
+                </button>
+            </div>
+            <p class="text-gray-500 font-mono text-[10px]">TAP CRANIUM MATRIX TO DISPATCH BAT SWARM</p>
+        </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- SCREEN 2: MAIN INDUSTRIAL INTERFACE PANEL  -->
+    <!-- ========================================== -->
+    <main id="main-interface" class="hidden relative z-10 opacity-0 transition-opacity duration-1000">
+        
+        <!-- SYSTEM NAVIGATION HEADER -->
+        <header class="fixed top-0 left-0 w-full z-40 glass-card px-6 py-4 border-b border-red-900/30">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <a href="#" class="font-cyber font-black text-lg text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-purple-500 tracking-wider">
+                    SCE <span class="text-white font-light text-sm font-mono">// NODE_04</span>
+                </a>
+                <nav class="hidden md:flex space-x-8 text-xs font-cyber tracking-widest uppercase font-bold">
+                    <a href="#poster-node" class="hover:text-red-400 transition-colors">Manifesto</a>
+                    <a href="#audio-node" class="hover:text-red-400 transition-colors">Sonic Deck</a>
+                    <a href="#syndicate-node" class="hover:text-red-400 transition-colors">The Syndicate</a>
+                </nav>
+                <button id="reboot-terminal-btn" class="border border-red-500/40 bg-red-950/20 px-4 py-1 rounded-full font-mono text-[10px] text-red-400 uppercase tracking-widest hover:bg-red-600 hover:text-black transition-all shadow-[0_0_15px_rgba(239,68,68,0.2)]">
+                    <i class="fa-solid fa-skull mr-1"></i> Terminate Comms
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN INTERACTIVE DISPLAY GRID -->
+        <div class="max-w-7xl mx-auto px-6 pt-32 pb-24 space-y-32">
+            
+            <!-- AI GENERATED POSTER NODE -->
+            <section id="poster-node" class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 flex justify-center">
+                    <!-- A3 Digital Frame Matrix Container -->
+                    <div class="w-full max-w-sm aspect-[1/1.414] bg-[#07040a] rounded-2xl relative overflow-hidden border-2 border-red-600/40 p-1 flex flex-col justify-between group shadow-[0_0_40px_rgba(239,68,68,0.15)]">
+                        <!-- Simulated Digital Static Overlay Layer -->
+                        <div class="absolute inset-0 bg-cover bg-center mix-blend-overlay opacity-40 z-0" style="background-image: url('https://images.unsplash.com/photo-1614741118887-7a4ee193a5fa?auto=format&fit=crop&w=600&q=80');"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-purple-950/40 to-black/80 z-0"></div>
+
+                        <div class="relative z-10 p-5 flex justify-between items-start font-mono text-[10px]">
+                            <span class="bg-red-950/80 border border-red-500/40 px-2 py-0.5 rounded text-red-400 tracking-widest uppercase">SERIAL_01_A3</span>
+                            <div class="text-right text-purple-400"><i class="fa-solid fa-ghost animate-bounce"></i> ANOMALY DETECTION</div>
+                        </div>
+
+                        <!-- Graphical Character Display Blueprint -->
+                        <div class="relative z-10 flex-grow flex flex-col justify-center items-center text-center px-4">
+                            <div class="relative mb-4">
+                                <div class="absolute -inset-2 rounded-full bg-red-600 blur opacity-40 group-hover:opacity-80 transition duration-700"></div>
+                                <div class="relative w-24 h-24 rounded-full bg-black flex items-center justify-center border border-purple-500/30">
+                                    <i class="fa-solid fa-user-gear text-4xl text-transparent bg-clip-text bg-gradient-to-tr from-red-500 to-purple-600"></i>
+                                </div>
+                                <i class="fa-solid fa-laptop-code absolute bottom-0 right-0 bg-purple-600 text-white text-[10px] p-2 rounded-full border border-black"></i>
+                            </div>
+
+                            <p class="font-cyber text-white text-base font-black tracking-widest drop-shadow-md">THE ENGINEERING CREATOR</p>
+                            
+                            <!-- Tactical Infrastructure Vulnerability Tag Loops -->
+                            <div class="flex gap-1.5 flex-wrap justify-center mt-3 max-w-xs">
+                                <span class="bg-black/80 border border-red-900/60 text-red-400 text-[9px] font-mono px-2 py-0.5 rounded">#0800_LECTURES</span>
+                                <span class="bg-black/80 border border-red-900/60 text-red-400 text-[9px] font-mono px-2 py-0.5 rounded">#SLOW_WIFI_TIMEOUT</span>
+                                <span class="bg-black/80 border border-red-900/60 text-red-400 text-[9px] font-mono px-2 py-0.5 rounded">#CANTEEN_QUEUE_MAX</span>
+                                <span class="bg-black/80 border border-red-900/60 text-red-400 text-[9px] font-mono px-2 py-0.5 rounded">#PLACEMENT_OVERLOAD</span>
+                            </div>
+                        </div>
+
+                        <div class="relative z-10 p-5 bg-black/90 border-t border-red-900/40 rounded-b-xl text-center">
+                            <p class="text-[10px] text-purple-400 font-mono tracking-widest uppercase mb-1">MANIFESTO VERBATIM</p>
+                            <p class="text-xs font-semibold text-gray-300 leading-relaxed italic">
+                                "I am a creator. I stand for innovation, fairness, and student well-being."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="space-y-2">
+                        <span class="text-red-500 font-mono text-xs uppercase tracking-widest flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-red-600 rounded-full animate-ping"></span> Structural Awareness Blueprint
+                        </span>
+                        <h2 class="font-cyber text-3xl font-black text-white uppercase tracking-wider">A3 CAMPUS MANIFESTO</h2>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed font-medium">
+                        This digital layout maps the infrastructure stresses of a typical engineering matrix at Saranathan. It contrasts architectural renders of classrooms, lecture halls, and canteens against the everyday realities of academic pressure.
+                    </p>
+                    <div class="p-4 bg-purple-950/10 border-l-2 border-purple-500 rounded-r-lg font-mono text-xs text-purple-300">
+                        STATUS: ACTIVE INTERCEPT ON INTEL CHANNELS
+                    </div>
+                </div>
+            </section>
+
+            <!-- EMBEDDED AI MUSIC PLAYER DECK -->
+            <section id="audio-node" class="glass-card border border-red-900/30 p-8 rounded-2xl relative overflow-hidden shadow-[0_0_40px_rgba(239,68,68,0.05)]">
+                <div class="grid md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-4 flex justify-center">
+                        <div class="w-48 h-48 rounded-xl bg-gradient-to-b from-[#15091a] to-black border border-purple-900/40 flex flex-col items-center justify-center p-4 text-center relative group">
+                            <i id="disc-icon" class="fa-solid fa-biotech text-5xl text-red-600 mb-2"></i>
+                            <span class="font-cyber text-xs text-white tracking-widest font-black uppercase">CAMPUS MAZE</span>
+                            <span class="text-[9px] text-purple-400 font-mono mt-1">// ANTHEM.EXE</span>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-8 space-y-6">
+                        <div>
+                            <span class="text-xs font-mono text-red-400 uppercase tracking-widest block mb-1">AI Sonic Layer Processing</span>
+                            <h3 class="font-cyber text-2xl font-black text-white tracking-wide uppercase">THE CAMPUS MAZE ANTHEM</h3>
+                            <p class="text-[11px] font-mono text-gray-500 mt-1">Matrix: Pop Rock / Electronic Hybrid Subsystems</p>
+                        </div>
+
+                        <!-- LYRICS DATA CONSOLE -->
+                        <div class="bg-black/60 border border-red-950/60 rounded-xl p-4 h-32 overflow-y-auto text-xs font-mono text-gray-400 space-y-2">
+                            <p class="text-red-400 font-bold">[Verse 01]</p>
+                            <p>I'm a student chasing dreams,<br>Running through deadlines and endless streams,<br>Standing for growth, creativity, and change,<br>Trying to survive this campus maze.</p>
+                            <p class="text-red-400 font-bold">[Campus Beef]</p>
+                            <p>The WiFi dies when I need it most,<br>The canteen line feels longer than a coast,<br>8 AM lectures after coding all night,<br>And placement season keeps me up in fright.</p>
+                            <p class="text-red-400 font-bold">[Chorus Matrix]</p>
+                            <p class="text-purple-400 font-bold">This is who I am,<br>This is what I stand for,<br>Learning, building, dreaming more,<br>Fix the WiFi, save the queue,<br>Campus life, we're calling you!</p>
+                        </div>
+
+                        <!-- TIMELINE CORE CONTROLS -->
+                        <div class="flex flex-col sm:flex-row items-center gap-6 pt-2">
+                            <button id="play-button" class="w-12 h-12 rounded-full bg-red-600 text-black flex items-center justify-center hover:bg-red-500 transition-all shadow-[0_0_15px_rgba(239,68,68,0.4)] transform active:scale-95">
+                                <i class="fa-solid fa-play text-lg ml-1"></i>
+                            </button>
+                            
+                            <div class="flex-grow w-full flex items-center gap-3">
+                                <span class="text-[10px] font-mono text-gray-500">0:00</span>
+                                <div class="flex-grow h-1 bg-red-950 rounded-full relative overflow-hidden">
+                                    <div id="progress-bar" class="absolute left-0 top-0 h-full w-0 bg-red-500"></div>
+                                </div>
+                                <span class="text-[10px] font-mono text-gray-500">3:24</span>
+                            </div>
+
+                            <!-- Visualizer Module Graphic Bars -->
+                            <div class="flex items-end gap-1 h-6 px-2" id="visualizer-bar-group">
+                                <div class="v-bar w-1 bg-red-500 rounded-t"></div>
+                                <div class="v-bar w-1 bg-purple-500 rounded-t"></div>
+                                <div class="v-bar w-1 bg-cyan-500 rounded-t"></div>
+                                <div class="v-bar w-1 bg-red-400 rounded-t"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TEAM MEMBERS SECTION (THE SYNDICATE NETWORK) -->
+            <section id="syndicate-node" class="space-y-12">
+                <div class="text-center space-y-2">
+                    <span class="text-purple-500 font-mono text-xs uppercase tracking-[0.2em]">Operational Deployment Staff</span>
+                    <h2 class="font-cyber text-3xl font-black text-white uppercase tracking-wider">THE CORE SYNDICATE</h2>
+                    <div class="h-0.5 w-16 bg-red-600 mx-auto rounded-full"></div>
+                </div>
+
+                <!-- Configurable Team Node Grid Interface -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="team-target-container">
+                    <!-- JavaScript dynamically populates team configuration structure here -->
+                </div>
+            </section>
+
+        </div>
+
+        <!-- STRUCTURAL TERMINAL FOOTER -->
+        <footer class="bg-black border-t border-red-950/60 py-8 px-6 text-center text-[11px] font-mono text-gray-600">
+            <p>&copy; 2026 SARANATHAN CHRONICLES. SECURED TERMINAL NETWORK PROTOCOL.</p>
+        </footer>
+    </main>
+
+    <!-- External Script Call -->
+    <script src="script.js"></script>
+</body>
+</html>
